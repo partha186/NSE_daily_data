@@ -69,8 +69,8 @@ class NSE:
     UDIFF_SWITCH_DATE = datetime(2024, 7, 8).date()
 
     _optionIndex = ("banknifty", "nifty", "finnifty", "niftyit")
-    base_url = "https://www.nseindia.com/api"
-    archive_url = "https://nsearchives.nseindia.com"
+    base_url = "https://www.nseindia.in/api"
+    archive_url = f"{base_url}/NextApi"
     DEFAULT_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; rv:109.0) Gecko/20100101 Firefox/118.0"
     DEFAULT_TIMEOUT = 15
     CHUNK_SIZE = 1000000
@@ -87,7 +87,7 @@ class NSE:
             "Accept": "*/*",
             "Accept-Language": "en-US,en;q=0.5",
             "Accept-Encoding": "gzip, deflate",
-            "Referer": "https://www.nseindia.com/get-quotes/equity?symbol=HDFCBANK",
+            "Referer": "https://www.nseindia.in/get-quotes/equity?symbol=HDFCBANK",
         }
 
         self.dir = NSE._getPath(download_folder, isFolder=True)
@@ -118,7 +118,7 @@ class NSE:
         self._session.cookies.update(self._getCookies())
 
     def _setCookies(self):
-        r = self._req("https://www.nseindia.com/option-chain")
+        r = self._req("https://www.nseindia.in/option-chain")
 
         cookies = r.cookies
 
